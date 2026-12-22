@@ -29,3 +29,28 @@ resource "aws_s3_bucket_versioning" "test_bucket" {
     status = "Enabled"
   }
 }
+
+# Lifecycle configuration
+resource "aws_s3_bucket_lifecycle_configuration" "test_bucket" {
+  bucket = aws_s3_bucket.test_bucket.id
+
+  rule {
+    id     = "expire-old-objects"
+    status = "Enabled"
+
+    expiration {
+      days = 365
+    }
+  }
+}
+
+# Access logging bucket
+resource "aws_s3_bucket" "log_bucket" {
+  bucket = "my-test-access-logs-ets0767"
+}
+
+resource "aws_s3_bucket_logging" "test_bucket" {
+  bucket        = aws_s3_bucket.test_bucket.id
+  target_bucket = aws_s3_bucket.log_bucket.id
+  target_prefix = "logs/"
+}
