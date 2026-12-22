@@ -1,0 +1,17 @@
+
+name: Security Policy
+
+severity_policy:
+  CRITICAL:
+    action: fail
+  HIGH:
+    action: fail
+  MEDIUM:
+    action: warn
+  LOW:
+    action: warn
+
+exceptions:
+  - id: CVE-2024-0000
+    reason: Temporary educational exception
+    expires: 2027-01-21
