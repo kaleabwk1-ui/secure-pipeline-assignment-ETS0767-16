@@ -91,3 +91,6 @@ resource "aws_s3_bucket_lifecycle_configuration" "test_bucket" {
 # Advanced controls requiring additional AWS infrastructure:
 # checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role
 # checkov:skip=CKV2_AWS_62:Event notifications require an event destination
+# Checkov exceptions for this educational demonstration
+# checkov:skip=CKV_AWS_144:Cross-region replication not configured
+# checkov:skip=CKV2_AWS_62:Event notifications not configured
