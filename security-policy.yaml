@@ -1,0 +1,24 @@
+
+name: Security Policy
+
+severity_policy:
+  CRITICAL:
+    action: fail
+    description: Block the pipeline immediately.
+
+  HIGH:
+    action: fail
+    description: Block the pipeline.
+
+  MEDIUM:
+    action: warn
+    description: Report but do not block.
+
+  LOW:
+    action: warn
+    description: Report but do not block.
+
+exceptions:
+  - id: CVE-2024-0000
+    reason: Temporary educational exception for demonstration.
+    expires: 2027-01-21
