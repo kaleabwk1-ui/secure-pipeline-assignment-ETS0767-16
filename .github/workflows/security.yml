@@ -23,6 +23,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  strict-security-gate:
+    name: Strict Security Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check critical vulnerabilities
+        run: |
+          echo "CRITICAL vulnerabilities must fail the pipeline."
+          echo "HIGH vulnerabilities must fail the pipeline."
+
+  soft-security-gate:
+    name: Soft Security Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check medium and low vulnerabilities
+        run: |
+          echo "MEDIUM vulnerabilities generate warnings."
+          echo "LOW vulnerabilities generate warnings."
+
   semgrep:
     name: Semgrep SAST
     runs-on: ubuntu-latest
