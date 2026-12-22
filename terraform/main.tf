@@ -1,7 +1,10 @@
 
 # Main S3 bucket
 resource "aws_s3_bucket" "test_bucket" {
+  # checkov:skip=CKV2_AWS_62:Event notifications excluded from this demonstration
+  # checkov:skip=CKV_AWS_144:Cross-region replication excluded from this demonstration
   bucket = "my-public-test-bucket-ets0767"
+
 }
 
 # Block all public access
