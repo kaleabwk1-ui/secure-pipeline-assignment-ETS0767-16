@@ -3,9 +3,12 @@ name: Security Pipeline
 
 on:
   push:
-    branches: [main, secret-test]
+    branches:
+      - main
+      - secret-test
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   gitleaks:
@@ -30,12 +33,11 @@ jobs:
         with:
           config: p/security-audit
 
-   trivy:
+  trivy:
     name: Trivy Filesystem Scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Run Trivy
         uses: aquasecurity/trivy-action@0.36.0
         with:
@@ -49,12 +51,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Run Checkov
         uses: bridgecrewio/checkov-action@v12
         with:
           directory: terraform
           framework: terraform
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -63,7 +65,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: npm ci
-      - name: Check JavaScript
-        run: node --check src/app.js
+      - run: npm ci
+      - run: node --check src/app.js
